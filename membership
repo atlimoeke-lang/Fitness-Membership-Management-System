@@ -1,0 +1,116 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+void createAccount(string &name, int &membershipNumber, int &credits) 
+{
+    cout << "Enter your name: ";
+    cin >> name;
+    
+    cout << "Enter membership number: ";
+    cin >> membershipNumber;
+    
+    cout << "Enter initial session credits (at least 1): ";
+    cin >> credits;
+    
+    while (credits < 1) {
+        cout << "Error: Initial credits must be at least 1. Enter again: ";
+        cin >> credits;
+    }
+}
+
+void addSessionCredits(int &credits) {
+    int addAmount;
+    cout << "Enter credits to add: ";
+    cin >> addAmount;
+    
+    if (addAmount > 0) {
+        credits += addAmount;
+        cout << "Added " << addAmount << " credits!" << endl;
+    } else {
+        cout << "Error: Credits must be positive!" << endl;
+    }
+}
+
+void bookSession(int &credits) {
+    if (credits > 0) {
+        credits--;
+        cout << "Session booked successfully!" << endl;
+    } else {
+        cout << "Error: Not enough credits to book a session!" << endl;
+    }
+}
+
+void checkCredits(int credits) {
+    cout << "Remaining session credits: " << credits << endl;
+}
+
+void displayAccountDetails(string name, int membershipNumber, int credits) {
+    cout << "\n--- Account Details ---" << endl;
+    cout << "Name: " << name << endl;
+    cout << "Membership Number: " << membershipNumber << endl;
+    cout << "Session Credits: " << credits << endl;
+    cout << "-----------------------" << endl;
+}
+
+int main() {
+    string name = "";
+    int membershipNumber = 0;
+    int credits = 0;
+    int choice;
+    bool accountCreated = false;
+    
+    cout << "=== Fitness Membership Management System ===" << endl;
+    
+    do {
+        cout << "\nMenu Options:" << endl;
+        cout << "1. Create Account" << endl;
+        cout << "2. Add Session Credits" << endl;
+        cout << "3. Book a Session" << endl;
+        cout << "4. Check Credits" << endl;
+        cout << "5. Display Account Details" << endl;
+        cout << "6. Exit" << endl;
+        cout << "Enter your choice (1-6): ";
+        cin >> choice;
+        
+        switch(choice) {
+            case 1:
+                createAccount(name, membershipNumber, credits);
+                accountCreated = true;
+                cout << "Account created successfully!" << endl;
+                break;
+            case 2:
+                if (accountCreated) {
+                    addSessionCredits(credits);
+                } else {
+                    cout << "Error: Please create an account first!" << endl;
+                }
+                break;
+            case 3:
+                if (accountCreated) {
+                    bookSession(credits);
+                } else {
+                    cout << "Error: Please create an account first!" << endl;
+                }
+                break;
+            case 4:
+                if (accountCreated) {
+                    checkCredits(credits);
+                } else {
+                    cout << "Error: Please create an account first!" << endl;
+                }
+                break;
+            case 5:
+                if (accountCreated) {
+                    displayAccountDetails(name, membershipNumber, credits);
+                } else {
+                    cout << "Error: Please create an account first!" << endl;
+                }
+                break;
+            case 6:
+                cout << "Thank you for using Fitness Membership System!" << endl;
+                break;
+            default:
+                
+    return 0;
+}
